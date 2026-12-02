@@ -402,5 +402,20 @@ $("attendanceBtn").addEventListener("click",()=>{
 
 update();
 </script>
+ 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(registration => {
+        console.log("DISCIPLINE PWA Ready!");
+      })
+      .catch(error => {
+        console.log("Service Worker Error:", error);
+      });
+  });
+}
+</script>
+ 
 </body>
 </html>
