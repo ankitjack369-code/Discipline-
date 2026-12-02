@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10121b">
+<title>DISCIPLINE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#10121b;color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+.app{max-width:450px;margin:auto}
+header{text-align:center;padding:20px 0 25px}
+h1{font-size:32px;letter-spacing:4px;color:#a78bfa}
+.subtitle{color:#999;font-size:11px;letter-spacing:2px;margin-top:8px}
+.card,.section{
+ background:#1d2030;border:1px solid #34364a;
+ border-radius:17px;padding:20px;margin-bottom:16px;
+}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{text-align:center}
+.stat p{font-size:12px;color:#aaa;margin-bottom:10px}
+.stat h2{color:#fbbf24;font-size:27px}
+h3{font-size:18px;color:#a78bfa;margin-bottom:15px}
+input{
+ width:100%;padding:14px;border-radius:10px;
+ border:1px solid #45465a;background:#10121b;
+ color:white;font-size:15px;margin:10px 0;
+}
+button{
+ border:0;border-radius:11px;padding:14px;
+ background:#8b5cf6;color:white;
+ font-size:14px;font-weight:bold;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.primary{width:100%;padding:18px;font-size:16px}
+.secondary{background:#34364a}
+#message{color:#c4b5fd;text-align:center;margin:16px 0}
+.progress-bg{
+ height:11px;background:#34364a;
+ border-radius:20px;overflow:hidden;margin:12px 0;
+}
+.progress{height:100%;width:0%;background:#a78bfa;transition:.3s}
+.small{color:#aaa;font-size:13px}
+.item{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;background:#292d3a;padding:13px;
+ border-radius:11px;margin-top:12px;
+}
+.item p{font-size:12px;color:#fbbf24;margin-top:6px}
+.item button{padding:10px;font-size:12px}
+.item button:disabled{background:#276749}
+.calendar{
+ display:grid;grid-template-columns:repeat(7,1fr);
+ gap:6px;text-align:center;margin-top:15px;
+}
+.day{padding:9px 0;border-radius:7px;background:#292d3a;font-size:12px}
+.day.present{background:#276749;color:white}
+.day.today{outline:2px solid #a78bfa}
+.day-name{color:#a78bfa;background:transparent}
+.history-row{
+ padding:10px 0;border-bottom:1px solid #34364a;
+ font-size:13px;color:#ddd;
+}
+.reward-list{line-height:2;color:#fbbf24;font-size:14px}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+<h1>DISCIPLINE</h1>
+<p class="subtitle">BUILD YOUR BEST SELF</p>
+</header>
+
+<div class="section">
+<h3>🎯 MY DAILY HABIT</h3>
+<input id="habitName" maxlength="40" placeholder="Enter your daily habit">
+<button class="secondary" id="saveHabit">SAVE HABIT</button>
+</div>
+
+<div class="stats">
+<div class="card stat">
+<p>🔥 CURRENT STREAK</p>
+<h2 id="streak">0 DAYS</h2>
+</div>
+<div class="card stat">
+<p>⭐ TOTAL POINTS</p>
+<h2 id="points">0</h2>
+</div>
+<div class="card stat">
+<p>🏆 BEST STREAK</p>
+<h2 id="best">0 DAYS</h2>
+</div>
+<div class="card stat">
+<p>⭐ MY LEVEL</p>
+<h2 id="level">Beginner</h2>
+</div>
+</div>
+
+<div class="section">
+<h3>📅 DAILY ATTENDANCE</h3>
+<p class="small" id="todayDate"></p>
+<button class="primary" id="attendanceBtn">✓ MARK ATTENDANCE</button>
+<p id="message">Your journey starts today!</p>
+</div>
+
+<div class="section">
+<h3>⭐ LEVEL PROGRESS</h3>
+<p id="levelPoints" class="small">0 / 100 XP</p>
+<div class="progress-bg"><div class="progress" id="levelBar"></div></div>
+</div>
+
+<div class="section">
+<h3>🔥 WEEKLY CHALLENGE</h3>
+<p id="weeklyText" class="small">0 / 7 Days</p>
+<div class="progress-bg"><div class="progress" id="weeklyBar"></div></div>
+</div>
+
+<div class="section">
+<h3>🏆 MONTHLY CHALLENGE</h3>
+<p id="monthlyText" class="small">0 / 30 Days</p>
+<div class="progress-bg"><div class="progress" id="monthlyBar"></div></div>
+</div>
+
+<div class="section">
+<h3>📆 ATTENDANCE CALENDAR</h3>
+<p id="monthTitle" class="small"></p>
+<div class="calendar" id="calendar"></div>
+</div>
+
+<div class="section">
+<h3>📋 ATTENDANCE HISTORY</h3>
+<div id="historyList" class="small">No attendance yet!</div>
+</div>
+
+<div class="section">
+<h3>🎖️ MY ACHIEVEMENTS</h3>
+<div id="badges" class="reward-list">No badges yet!</div>
+</div>
+
+<div class="section">
+<h3>🎁 REWARDS STORE</h3>
+<div id="store"></div>
+<p id="storeMessage" class="small" style="margin-top:15px"></p>
+</div>
+
+<div class="section">
+<h3>🏆 MY TROPHY ROOM</h3>
+<div id="trophies" class="reward-list">No trophies yet!</div>
+</div>
+
+<footer>
+DISCIPLINE 1.0<br>
+Stay Consistent. Never Give Up. 💜
+</footer>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function dateKey(d=new Date()){
+ return d.getFullYear()+"-"+
+ String(d.getMonth()+1).padStart(2,"0")+"-"+
+ String(d.getDate()).padStart(2,"0");
+}
+
+function previousDay(){
+ const d=new Date();
+ d.setDate(d.getDate()-1);
+ return dateKey(d);
+}
+
+const defaultData={
+ habit:"My Daily Habit",
+ points:0,
+ streak:0,
+ bestStreak:0,
+ lastDate:"",
+ attendanceDates:[],
+ rewards:[],
+ unlockedItems:[]
+};
+
+let data;
+
+try{
+ data=JSON.parse(localStorage.getItem("disciplineData"));
+}catch(e){
+ data=null;
+}
+
+data={...defaultData,...(data||{})};
+
+function save(){
+ localStorage.setItem("disciplineData",JSON.stringify(data));
+}
+
+const levels=[
+ {name:"Beginner",min:0,max:100},
+ {name:"Consistent",min:100,max:300},
+ {name:"Disciplined",min:300,max:700},
+ {name:"Champion",min:700,max:1500},
+ {name:"Legend",min:1500,max:Infinity}
+];
+
+const milestones={
+ 3:30,
+ 7:100,
+ 15:200,
+ 30:500,
+ 100:1000
+};
+
+const shop={
+ bronze:{name:"🥉 Bronze Star",cost:50},
+ fire:{name:"🔥 Fire Badge",cost:100},
+ crown:{name:"👑 Golden Crown",cost:200}
+};
+
+function currentStreak(){
+ if(data.lastDate!==dateKey() &&
+    data.lastDate!==previousDay()) return 0;
+ return data.streak;
+}
+
+function update(){
+
+ const streak=currentStreak();
+ const level=levels.find(x=>
+ data.points>=x.min && data.points<x.max);
+
+ $("habitName").value=data.habit;
+ $("streak").textContent=streak+" DAYS";
+ $("points").textContent=data.points;
+ $("best").textContent=data.bestStreak+" DAYS";
+ $("level").textContent=level.name;
+
+ $("levelPoints").textContent=level.max===Infinity?
+ data.points+" XP - MAX LEVEL":
+ data.points+" / "+level.max+" XP";
+
+ $("levelBar").style.width=level.max===Infinity?
+ "100%":((data.points-level.min)/(level.max-level.min)*100)+"%";
+
+ $("weeklyText").textContent=Math.min(streak,7)+" / 7 Days";
+ $("weeklyBar").style.width=Math.min(streak/7*100,100)+"%";
+
+ $("monthlyText").textContent=Math.min(streak,30)+" / 30 Days";
+ $("monthlyBar").style.width=Math.min(streak/30*100,100)+"%";
+
+ $("todayDate").textContent=new Date().toDateString();
+
+ $("attendanceBtn").disabled=data.lastDate===dateKey();
+ $("attendanceBtn").textContent=
+ data.lastDate===dateKey()?"✓ ATTENDANCE COMPLETED":"✓ MARK ATTENDANCE";
+
+ $("historyList").innerHTML=data.attendanceDates.length?
+ [...data.attendanceDates].reverse().map(d=>
+ '<div class="history-row">✅ '+d+'</div>'
+ ).join(""):"No attendance yet!";
+
+ const badges=[3,7,15,30,100].filter(x=>data.bestStreak>=x);
+
+ $("badges").textContent=badges.length?
+ badges.map(x=>"🏅 "+x+" Days Badge").join(" | "):
+ "No badges yet!";
+
+ renderCalendar();
+ renderStore();
+}
+
+function renderCalendar(){
+
+ const now=new Date();
+ const year=now.getFullYear();
+ const month=now.getMonth();
+
+ $("monthTitle").textContent=
+ now.toLocaleString("en",{month:"long",year:"numeric"});
+
+ const first=new Date(year,month,1).getDay();
+ const total=new Date(year,month+1,0).getDate();
+
+ let html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+ .map(d=>'<div class="day day-name">'+d+'</div>').join("");
+
+ for(let i=0;i<first;i++) html+='<div></div>';
+
+ for(let day=1;day<=total;day++){
+  const d=year+"-"+String(month+1).padStart(2,"0")+"-"+
+  String(day).padStart(2,"0");
+
+  let cls="day";
+  if(data.attendanceDates.includes(d)) cls+=" present";
+  if(d===dateKey()) cls+=" today";
+
+  html+='<div class="'+cls+'">'+day+'</div>';
+ }
+
+ $("calendar").innerHTML=html;
+}
+
+function renderStore(){
+
+ $("store").innerHTML=Object.entries(shop).map(([id,item])=>{
+ const owned=data.unlockedItems.includes(id);
+
+ return '<div class="item"><div><strong>'+
+ item.name+'</strong><p>'+item.cost+
+ ' Points</p></div><button class="buy-btn" data-id="'+id+
+ '" '+(owned?'disabled':'')+'>'+
+ (owned?'Unlocked ✓':'Unlock')+'</button></div>';
+ }).join("");
+
+ $("trophies").textContent=data.unlockedItems.length?
+ data.unlockedItems.map(id=>shop[id].name).join(" | "):
+ "No trophies yet!";
+
+ document.querySelectorAll(".buy-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const id=btn.dataset.id;
+  const item=shop[id];
+
+  if(data.points<item.cost){
+   $("storeMessage").textContent="Not enough points!";
+   return;
+  }
+
+  if(data.unlockedItems.includes(id)) return;
+
+  data.points-=item.cost;
+  data.unlockedItems.push(id);
+  save();
+  $("storeMessage").textContent="Reward unlocked! 🎉";
+  update();
+ });
+ });
+}
+
+// Save habit name
+$("saveHabit").addEventListener("click",()=>{
+ const name=$("habitName").value.trim();
+
+ if(!name){
+  alert("Please enter a habit name!");
+  return;
+ }
+
+ data.habit=name;
+ save();
+ $("message").textContent="Habit saved successfully!";
+});
+
+// Mark attendance
+$("attendanceBtn").addEventListener("click",()=>{
+
+ const today=dateKey();
+
+ if(data.lastDate===today){
+  $("message").textContent="Already marked today!";
+  return;
+ }
+
+ if(data.lastDate===previousDay()){
+  data.streak++;
+ }else{
+  data.streak=1;
+ }
+
+ data.points+=10;
+ data.bestStreak=Math.max(data.bestStreak,data.streak);
+ data.lastDate=today;
+ data.attendanceDates.push(today);
+
+ let message="Great job! 10 Points earned!";
+
+ if(milestones[data.streak] &&
+ !data.rewards.includes(data.streak)){
+
+  const bonus=milestones[data.streak];
+  data.points+=bonus;
+  data.rewards.push(data.streak);
+
+  message="🏆 "+data.streak+
+  " Day Streak! Bonus "+bonus+" Points!";
+ }
+
+ save();
+ $("message").textContent=message;
+ update();
+});
+
+update();
+</script>
+</body>
+</html>
